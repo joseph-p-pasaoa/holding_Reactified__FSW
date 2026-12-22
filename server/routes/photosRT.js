@@ -11,6 +11,15 @@ const express = require('express');
 const handleError = require('../helpers/handleError');
 const processInput = require('../helpers/processInput');
 const queries = require('../queries/photosQs');
+const db = require('../helpers/db');
+
+const commError = (req, res, err, fxName) => { // handles all catch errors communicating with database
+  console.log(`${fxName}: ${err}`);
+  res.status(500).json({
+      status: "fail",
+      message: "error: problem communicating with server. please try again later"
+  });
+}
 
 
 /* MAIN */
@@ -43,33 +52,34 @@ const getAlbumPhotos = async (req, res, next) => {
   }
 }
 
-// const checkInputs = (req, res, next) => {
-//   let problems = [];
-//   if (isNaN(req.params.album_id) || req.params.album_id < 1) {
-//     problems.push("album_id is invalid");
-//   }
-//   if (!req.body.title || req.body.title.trim().length > 140) {
-//     problems.push("title is missing or too long (140 chars max)");
-//   }
-//   if (!req.body.photo_url) {
-//     problems.push("photo_url is missing");
-//   }
-//   if (problems[0]) {
-//     problems = problems.map(el => el.toUpperCase());
-//     if (problems.length > 1) {
-//       problems[problems.length - 1] = "and " + problems[problems.length - 1];
-//     }
-//     problems.length > 2
-//       ? problems = problems.join(', ')
-//       : problems = problems.join(' ');
-//     res.json({
-//         status: "fail",
-//         message: `error: ${problems}. please check your inputs and re-submit.`,
-//     });
-//   } else {
-//     next();
-//   }
-// }
+const checkInputs = (req, res, next) => {
+  let problems = [];
+  const { title, photo_url } = req.body ?? {};
+  if (isNaN(req.params.album_id) || req.params.album_id < 1) {
+    problems.push("album_id is invalid");
+  }
+  if (!title || title.trim().length > 140) {
+    problems.push("title is missing or too long (140 chars max)");
+  }
+  if (!photo_url) {
+    problems.push("photo_url is missing");
+  }
+  if (problems[0]) {
+    problems = problems.map(el => el.toUpperCase());
+    if (problems.length > 1) {
+      problems[problems.length - 1] = "and " + problems[problems.length - 1];
+    }
+    problems.length > 2
+      ? problems = problems.join(', ')
+      : problems = problems.join(' ');
+    res.json({
+        status: "fail",
+        message: `error: ${problems}. please check your inputs and re-submit.`,
+    });
+  } else {
+    next();
+  }
+}
 
 const addPhotoToAlbum = async (req, res, next) => {
   try {

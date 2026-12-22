@@ -31,7 +31,7 @@ const server = http.createServer(app);
  */
 
 server.listen(port, () => {
-  log(`The holDing: Reactified Server is now listening on port ${port}. Carpe diem.`);
+  console.log(`The holDing: Reactified Server is now listening on port ${port}. Carpe diem.`);
 });
 server.on('error', onError);
 server.on('listening', onListening);

@@ -5,9 +5,9 @@ Douglas MacKrell, Briahana Maugé, Joseph P. Pasaoa, Kathy Puma
 
 
 /* CREATE DATABASE */
-DROP DATABASE IF EXISTS holding_db;
-CREATE DATABASE holding_db;
-\c holding_db;
+DROP DATABASE IF EXISTS holding_reactified_db;
+CREATE DATABASE holding_reactified_db;
+\c holding_reactified_db;
 
 CREATE TABLE users
 (

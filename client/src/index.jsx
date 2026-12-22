@@ -6,7 +6,7 @@ Douglas MacKrell, Briahana Maugé, Joseph P. Pasaoa, Kathy Puma
 
 /* IMPORTS */
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
 import './index.css';
@@ -15,9 +15,8 @@ import App from './App';
 
 
 /* MAIN */
-ReactDOM.render(
+createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <App />
-  </BrowserRouter>,
-    document.getElementById('root')
+  </BrowserRouter>
 );

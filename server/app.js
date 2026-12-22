@@ -49,7 +49,7 @@ app.use('/photos', photosRT);
 
 /* ERROR HANDLING */
 // no-route catch
-app.use("*", (req, res) => {
+app.use((req, res) => {
     res.status(404).send(
       'error: Route not found on the holDing: Reactified Server. Try again after fixing your route.'
     );

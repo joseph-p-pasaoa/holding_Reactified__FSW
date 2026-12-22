@@ -9,8 +9,7 @@ import React from 'react';
 
 import './App.css';
 import AboutPage from './pages/AboutPage';
-
-const logo = require('./assets/images/logo/logo-191113-jetVmmist.svg');
+import logo from './assets/images/logo/logo-191113-jetVmmist.svg';
 
 
 /* MAIN */

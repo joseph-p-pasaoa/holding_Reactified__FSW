@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node ./bin/www",
-    "start_dev": "node --watch ./bin/www"
+    "start_dev": "node --watch ./bin/www",
+    "test": "node --test"
   },
   "author": "Douglas MacKrell, Briahana Maugé, Joseph P. Pasaoa, and Kathy Puma",
   "dependencies": {

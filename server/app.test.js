@@ -80,6 +80,13 @@ describe('photo routes', () => {
     assert.equal(sent.body.message, '(back) error: something went wrong');
   });
 
+  it('sends security headers', async () => {
+    const response = await fetch(`${baseUrl}/nope`);
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+    assert.ok(response.headers.get('content-security-policy'));
+    assert.equal(response.headers.get('x-powered-by'), null);
+  });
+
   it('answers 404 for an unknown route', async () => {
     const { status } = await request('/nope');
     assert.equal(status, 404);
